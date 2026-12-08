@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mijn wijnkelder</title>
+  <style>
+    :root {
+      --bordeaux: #6D1A2B;
+      --bordeaux-donker: #4E1120;
+      --creme: #F7F0E1;
+      --creme-donker: #EADCC2;
+      --tekst: #3A1A22;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(180deg, var(--creme) 0%, var(--creme-donker) 100%);
+      color: var(--tekst);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 2.5rem 1.25rem 1rem;
+    }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2rem, 6vw, 3rem);
+      color: var(--bordeaux);
+      letter-spacing: 0.02em;
+    }
+
+    .uitleg {
+      margin: 0 auto;
+      max-width: 36rem;
+      font-size: clamp(1rem, 3.5vw, 1.2rem);
+      line-height: 1.5;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    button#wijn-toevoegen {
+      background: var(--bordeaux);
+      color: var(--creme);
+      border: none;
+      border-radius: 999px;
+      padding: 1rem 2.25rem;
+      font-family: inherit;
+      font-size: 1.15rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(78, 17, 32, 0.25);
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    button#wijn-toevoegen:hover {
+      background: var(--bordeaux-donker);
+    }
+
+    button#wijn-toevoegen:active {
+      transform: scale(0.98);
+    }
+
+    button#wijn-toevoegen:focus-visible {
+      outline: 3px solid var(--bordeaux-donker);
+      outline-offset: 3px;
+    }
+
+    #melding {
+      margin-top: 1.5rem;
+      min-height: 1.5rem;
+      font-size: 1.05rem;
+      color: var(--bordeaux);
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding-top: 1.75rem;
+      }
+
+      button#wijn-toevoegen {
+        width: 100%;
+        max-width: 20rem;
+        padding: 1rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mijn wijnkelder</h1>
+    <p class="uitleg">Hier hou ik bij welke wijnen ik lekker vond.</p>
+  </header>
+
+  <main>
+    <button id="wijn-toevoegen" type="button">Wijn toevoegen</button>
+    <p id="melding" role="status" aria-live="polite"></p>
+  </main>
+
+  <script>
+    const knop = document.getElementById('wijn-toevoegen');
+    const melding = document.getElementById('melding');
+
+    knop.addEventListener('click', () => {
+      melding.textContent = 'Komt in les 2';
+    });
+  </script>
+</body>
+</html>
